@@ -15,6 +15,11 @@
     <!-- Styles -->
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/auth.css">
+    <style>
+        .lang-switcher { display: flex; gap: 0.5rem; justify-content: flex-end; padding: 1rem; position: absolute; top: 0; right: 0; z-index: 100;}
+        .lang-btn { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .lang-btn.active { background: #10b981; border-color: #10b981; color: #000; font-weight: bold; }
+    </style>
 </head>
 
 <body class="auth-page">
@@ -26,6 +31,13 @@
         <div class="particle p3"></div>
     </div>
 
+    <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">HI</button>
+        <button class="lang-btn" data-lang="pa">PA</button>
+        <button class="lang-btn" data-lang="te">TE</button>
+    </div>
+
     <div class="auth-container">
         <!-- Sidebar with Image Slider -->
         <div class="auth-sidebar">
@@ -33,15 +45,15 @@
                 <div class="slide active">
                     <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1000&auto=format&fit=crop" alt="Lush Agricultural Field">
                     <div class="slide-content">
-                        <h2>Empowering Every Farmer</h2>
-                        <p>Join our community and gain access to expert AI-driven crop insights.</p>
+                        <h2 data-i18n="slider3_title">Empowering Every Farmer</h2>
+                        <p data-i18n="slider3_desc">Join our community and gain access to expert AI-driven crop insights.</p>
                     </div>
                 </div>
                 <div class="slide">
                     <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1000&auto=format&fit=crop" alt="Smart Farming Infographic">
                     <div class="slide-content">
-                        <h2>Optimize Every Drop</h2>
-                        <p>Analyze climatic data and rainfall to ensure perfect irrigation timing.</p>
+                        <h2 data-i18n="slider4_title">Optimize Every Drop</h2>
+                        <p data-i18n="slider4_desc">Analyze climatic data and rainfall to ensure perfect irrigation timing.</p>
                     </div>
                 </div>
                 <!-- Removed 3rd slide as per user request to keep only these -->
@@ -60,8 +72,8 @@
                         <div class="logo-dot"></div>
                         CropAI<span>Connect</span>
                     </a>
-                    <h1>Create Account</h1>
-                    <p>Join 2,000+ modern farmers worldwide</p>
+                    <h1 data-i18n="reg_title">Create Account</h1>
+                    <p data-i18n="reg_subtitle">Join 2,000+ modern farmers worldwide</p>
                 </div>
 
                 <!-- Alert box for errors/success messages -->
@@ -69,7 +81,7 @@
 
                 <form class="auth-form" id="registerForm" novalidate>
                     <div class="input-group">
-                        <label for="regName">Full Name</label>
+                        <label for="regName" data-i18n="label_name">Full Name</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-user"></i>
                             <input
@@ -85,7 +97,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="regEmail">Email Address</label>
+                        <label for="regEmail" data-i18n="label_email">Email Address</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-envelope"></i>
                             <input
@@ -101,7 +113,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="regPassword">Password</label>
+                        <label for="regPassword" data-i18n="label_password">Password</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-lock"></i>
                             <input
@@ -127,7 +139,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="regConfirmPassword">Confirm Password</label>
+                        <label for="regConfirmPassword" data-i18n="label_confirm_password">Confirm Password</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-shield-alt"></i>
                             <input
@@ -143,7 +155,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="regRegion">Region / Location</label>
+                        <label for="regRegion" data-i18n="label_region">Region / Location</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-map-marker-alt"></i>
                             <input
@@ -159,25 +171,26 @@
                     <div style="margin-top: 0.5rem;">
                         <label class="remember-me" style="font-size: 0.85rem;">
                             <input type="checkbox" id="agreeTerms" required>
-                            <span>I agree to the <a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a> and <a href="#" style="color: var(--primary); text-decoration: none;">Privacy Policy</a></span>
+                            <span data-i18n="agree_terms">I agree to the Terms of Service and Privacy Policy</span>
                         </label>
                         <span class="field-error" id="termsError"></span>
                     </div>
 
                     <button type="submit" class="submit-btn full-width primary-glow" id="registerBtn">
                         <i class="fas fa-user-plus btn-icon"></i>
-                        <span class="btn-text">Create Free Account</span>
+                        <span class="btn-text" data-i18n="btn_register">Create Free Account</span>
                         <div class="loader-inner"></div>
                     </button>
                 </form>
 
                 <div class="auth-footer">
-                    <p>Already have an account? <a href="login.html">Sign In</a></p>
+                    <p><span data-i18n="already_have_account">Already have an account?</span> <a href="login.html" data-i18n="nav_login">Sign In</a></p>
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="scripts/i18n.js"></script>
     <script>
         const slides      = document.querySelectorAll('.slide');
         const dots        = document.querySelectorAll('.dot');

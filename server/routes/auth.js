@@ -83,6 +83,7 @@ router.post(
           name: user.name,
           email: user.email,
           region: user.region,
+          languagePreference: user.languagePreference,
           createdAt: user.createdAt,
         },
       });
@@ -157,6 +158,7 @@ router.post(
           name: user.name,
           email: user.email,
           region: user.region,
+          languagePreference: user.languagePreference,
           lastLogin: user.lastLogin,
         },
       });
@@ -196,6 +198,7 @@ router.get('/me', async (req, res) => {
         name: user.name,
         email: user.email,
         region: user.region,
+        languagePreference: user.languagePreference,
         createdAt: user.createdAt,
         lastLogin: user.lastLogin,
       },
@@ -221,6 +224,34 @@ router.post('/logout', (req, res) => {
     success: true,
     message: 'Logged out successfully.',
   });
+});
+
+// ══════════════════════════════════════════════════════════════════════════
+// @route   PATCH /api/auth/lang
+// @desc    Update user language preference
+// @access  Private
+// ══════════════════════════════════════════════════════════════════════════
+router.patch('/lang', async (req, res) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ success: false, message: 'Access denied.' });
+  }
+
+  const token = authHeader.split(' ')[1];
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id);
+    if (!user) return res.status(404).json({ success: false, message: 'User not found.' });
+
+    if (req.body.languagePreference) {
+      user.languagePreference = req.body.languagePreference;
+      await user.save({ validateBeforeSave: false });
+    }
+
+    res.status(200).json({ success: true, languagePreference: user.languagePreference });
+  } catch (err) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
 });
 
 module.exports = router;

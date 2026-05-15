@@ -9,81 +9,183 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Styles -->
     <link rel="stylesheet" href="styles/main.css">
     <style>
+        .lang-switcher { display: flex; gap: 0.5rem; margin-left: 1rem; align-items: center; }
+        .lang-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .lang-btn.active { background: #10b981; border-color: #10b981; color: #000; font-weight: bold; }
+        
         .profile-section {
-            padding: 12rem 0;
+            padding: 10rem 0 5rem;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent);
         }
 
         .profile-card {
-            max-width: 600px;
-            width: 100%;
-            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 0; /* Remove default padding to allow for header */
+            position: relative;
+        }
+
+        .profile-header-bg {
+            height: 180px;
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .profile-header-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .profile-info-container {
+            padding: 0 3rem 3rem;
+            margin-top: -60px; /* Pull up info into header */
+            position: relative;
+            z-index: 1;
             text-align: center;
         }
 
+        .profile-avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
         .profile-avatar {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 50%;
-            margin: 0 auto 2rem;
+            width: 140px;
+            height: 140px;
+            background: var(--dark-card);
+            border: 4px solid var(--dark-bg);
+            border-radius: 40px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            color: white;
-            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            font-size: 4rem;
+            color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            font-weight: 800;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border: 3px solid var(--dark-card);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .profile-title-area h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to bottom, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .profile-details {
-            text-align: left;
-            margin-top: 2rem;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
+            margin-top: 3rem;
+            text-align: left;
         }
 
         .detail-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem;
             background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
-            border: 1px solid var(--dark-border);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .detail-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .detail-content {
+            display: flex;
+            flex-direction: column;
         }
 
         .detail-label {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.25rem;
         }
 
         .detail-value {
             color: white;
-            font-weight: 500;
-            font-size: 1.1rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .chart-section {
+            margin-top: 3rem;
+            padding: 0 3rem 1rem;
+        }
+
+        .chart-container {
+            background: rgba(15, 23, 42, 0.2);
+            border: 1px solid var(--dark-border);
+            border-radius: 24px;
+            padding: 2rem;
+            height: 350px;
         }
 
         .profile-actions {
-            margin-top: 3rem;
+            padding: 2rem 3rem 3rem;
             display: flex;
             gap: 1.5rem;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+            .profile-info-container {
+                padding: 0 1.5rem 2rem;
+            }
             .profile-actions {
-                flex-direction: column;
+                padding: 1rem 1.5rem 2rem;
             }
         }
     </style>
@@ -101,7 +203,14 @@
                 <a href="index.html#recommend">Predictor</a>
                 <div id="userProfile" class="user-profile">
                     <span id="userNameHeader" class="user-name"></span>
-                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                    <a href="history.html" data-i18n="nav_history" style="color: var(--primary); text-decoration: none; margin-left: 10px;">View History</a>
+                    <button id="logoutBtn" class="logout-btn" data-i18n="nav_logout">Logout</button>
+                </div>
+                <div class="lang-switcher" id="langSwitcher">
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="hi">HI</button>
+                    <button class="lang-btn" data-lang="pa">PA</button>
+                    <button class="lang-btn" data-lang="te">TE</button>
                 </div>
             </div>
         </div>
@@ -110,36 +219,69 @@
     <section class="profile-section">
         <div class="container">
             <div class="glass-card profile-card">
-                <div class="profile-avatar" id="avatarText">U</div>
-                <h1 id="profileName">Loading...</h1>
-                <p class="section-subtitle">Farming Intelligence Member</p>
+                <!-- Profile Header Background -->
+                <div class="profile-header-bg"></div>
 
-                <div class="profile-details">
-                    <div class="detail-item">
-                        <span class="detail-label">Full Name</span>
-                        <span class="detail-value" id="valName">---</span>
+                <div class="profile-info-container">
+                    <div class="profile-avatar-wrapper">
+                        <div class="profile-avatar" id="avatarText">U</div>
+                        <div class="status-badge"></div>
                     </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Email Address</span>
-                        <span class="detail-value" id="valEmail">---</span>
+
+                    <div class="profile-title-area">
+                        <h1 id="profileName">Loading...</h1>
+                        <p class="section-subtitle" data-i18n="profile_subtitle">Farming Intelligence Member</p>
                     </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Region</span>
-                        <span class="detail-value" id="valRegion">---</span>
+
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fas fa-user"></i></div>
+                            <div class="detail-content">
+                                <span class="detail-label" data-i18n="profile_name">Full Name</span>
+                                <span class="detail-value" id="valName">---</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="detail-content">
+                                <span class="detail-label" data-i18n="profile_email">Email Address</span>
+                                <span class="detail-value" id="valEmail">---</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="detail-content">
+                                <span class="detail-label" data-i18n="profile_region">Region</span>
+                                <span class="detail-value" id="valRegion">---</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="detail-content">
+                                <span class="detail-label" data-i18n="profile_joined">Member Since</span>
+                                <span class="detail-value" id="valJoined">---</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Member Since</span>
-                        <span class="detail-value" id="valJoined">---</span>
+                </div>
+
+                <div class="chart-section" style="display: none;" id="healthChartContainer">
+                    <div class="chart-container">
+                        <canvas id="healthTrendChart"></canvas>
                     </div>
                 </div>
 
                 <div class="profile-actions">
-                    <a href="index.html" class="submit-btn full-width primary-glow">Back to Dashboard</a>
+                    <a href="index.html" class="submit-btn full-width primary-glow">
+                        <i class="fas fa-th-large"></i>
+                        <span data-i18n="btn_back_dashboard">Back to Dashboard</span>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
+    <script src="scripts/i18n.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const userStr = localStorage.getItem('cropai_user') || sessionStorage.getItem('cropai_user');
@@ -169,6 +311,84 @@
                 day: 'numeric'
             }) : 'Welcome! Today';
             document.getElementById('valJoined').textContent = joinDate;
+
+            
+            // Fetch History for Chart
+            const token = localStorage.getItem('cropai_token') || sessionStorage.getItem('cropai_token');
+            if (token) {
+                fetch('/api/history', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                })
+                .then(res => res.json())
+                .then(json => {
+                    if (json.success && json.data.length > 0) {
+                        document.getElementById('healthChartContainer').style.display = 'block';
+                        renderHealthChart(json.data);
+                    }
+                })
+                .catch(err => console.error('Failed to load chart data', err));
+            }
+
+            function renderHealthChart(data) {
+                const ctx = document.getElementById('healthTrendChart').getContext('2d');
+                const sortedData = [...data].reverse();
+                
+                const labels = sortedData.map(item => new Date(item.createdAt).toLocaleDateString());
+                const phData = sortedData.map(item => item.ph);
+                const tempData = sortedData.map(item => item.temperature);
+                
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Soil pH',
+                                data: phData,
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                yAxisID: 'y',
+                                tension: 0.3
+                            },
+                            {
+                                label: 'Temperature (°C)',
+                                data: tempData,
+                                borderColor: '#f59e0b',
+                                backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                                yAxisID: 'y1',
+                                tension: 0.3
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: '#fff' } },
+                            title: { display: true, text: 'Soil Health & Climate Trends', color: '#fff', font: { family: 'Outfit', size: 16 } }
+                        },
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: { display: true, text: 'pH Level', color: '#94a3b8' },
+                                ticks: { color: '#94a3b8' },
+                                grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: { display: true, text: 'Temperature', color: '#94a3b8' },
+                                ticks: { color: '#94a3b8' },
+                                grid: { drawOnChartArea: false }
+                            },
+                            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
 
             // Logout logic
             document.getElementById('logoutBtn').addEventListener('click', function () {

@@ -9,6 +9,8 @@ const cors = require('cors');
 const path = require('path');
 
 const authRoutes = require('./routes/auth');
+const historyRoutes = require('./routes/history');
+const chatbotRoutes = require('./routes/chatbot');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -35,6 +37,8 @@ app.use(express.static(path.join(__dirname, '../src')));
 
 // ─── API Routes ───────────────────────────────────────────────────────────
 app.use('/api/auth', authRoutes);
+app.use('/api/history', historyRoutes);
+app.use('/api/chatbot', chatbotRoutes);
 
 // ─── Health Check Route ────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {

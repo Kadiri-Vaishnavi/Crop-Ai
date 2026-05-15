@@ -23,6 +23,10 @@
             --dark-bg: #0f172a;
         }
 
+        .lang-switcher { display: flex; gap: 0.5rem; margin-left: 1rem; align-items: center; }
+        .lang-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .lang-btn.active { background: var(--primary); border-color: var(--primary); color: #000; font-weight: bold; }
+
         body {
             background-color: var(--dark-bg);
             margin: 0;
@@ -64,18 +68,25 @@
                 CropAI<span>Connect</span>
             </a>
             <div class="nav-links">
-                <a href="#home">Features</a>
-                <a href="#about">How It Works</a>
-                <a href="#recommend">Predictor</a>
-                <a href="#research">Methodology</a>
+                <a href="#home" data-i18n="nav_features">Features</a>
+                <a href="#about" data-i18n="nav_how_it_works">How It Works</a>
+                <a href="#recommend" data-i18n="nav_predictor">Predictor</a>
+                <a href="#research" data-i18n="nav_methodology">Methodology</a>
                 <div id="userProfile" class="user-profile" style="display: none;">
                     <a href="profile.html" id="userName" class="user-name" style="text-decoration: none;"></a>
-                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                    <a href="history.html" data-i18n="nav_history" style="color: var(--primary); text-decoration: none; margin-left: 10px;">View History</a>
+                    <button id="logoutBtn" class="logout-btn" data-i18n="nav_logout">Logout</button>
+                </div>
+                <div class="lang-switcher" id="langSwitcher">
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="hi">HI</button>
+                    <button class="lang-btn" data-lang="pa">PA</button>
+                    <button class="lang-btn" data-lang="te">TE</button>
                 </div>
             </div>
             <div id="navAuthLinks">
-                <a href="login.html" class="login-link">Sign In</a>
-                <a href="register.html" class="nav-cta">Get Started Free</a>
+                <a href="login.html" class="login-link" data-i18n="nav_login">Sign In</a>
+                <a href="register.html" class="nav-cta" data-i18n="nav_signup">Get Started Free</a>
             </div>
         </div>
     </nav>
@@ -84,19 +95,19 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-text">
-                    <div class="hero-badge">Next-Gen Agricultural Intelligence</div>
+                    <div class="hero-badge" data-i18n="hero_badge">Next-Gen Agricultural Intelligence</div>
                     <h1 class="hero-title">
-                        Cultivating the <br>
-                        <span class="gradient-text">Future of Farming</span>
+                        <span data-i18n="hero_title_1">Cultivating the </span><br>
+                        <span class="gradient-text" data-i18n="hero_title_2">Future of Farming</span>
                     </h1>
-                    <p class="hero-description">
+                    <p class="hero-description" data-i18n="hero_desc">
                         Stop guessing your next harvest. Join thousands of modern farmers using our
                         Neural-Ensemble engine to match their soil chemistry with the perfect crop,
                         maximizing yield and restoring land health.
                     </p>
                     <div class="hero-actions">
-                        <a href="#recommend" class="submit-btn primary-glow">Run Soil Analysis</a>
-                        <a href="#about" class="ghost-btn">Explore Methodology</a>
+                        <a href="#recommend" class="submit-btn primary-glow" data-i18n="hero_btn_run">Run Soil Analysis</a>
+                        <a href="#about" class="ghost-btn" data-i18n="hero_btn_explore">Explore Methodology</a>
                     </div>
                 </div>
                 <div class="hero-image-container">
@@ -120,30 +131,30 @@
     <section id="about" class="algo-section">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">How Our AI Crop Recommendation System Works</h2>
-                <p class="section-subtitle">Our platform utilizes a specialized Ensemble Architecture, cross-referencing 22 crop profiles with your specific environmental data to ensure maximum yield.</p>
+                <h2 class="section-title" data-i18n="about_title">How Our AI Crop Recommendation System Works</h2>
+                <p class="section-subtitle" data-i18n="about_subtitle">Our platform utilizes a specialized Ensemble Architecture, cross-referencing 22 crop profiles with your specific environmental data to ensure maximum yield.</p>
             </div>
 
             <div class="algo-grid">
                 <div class="glass-card algo-card">
                     <div class="algo-icon">🌲</div>
-                    <h3>Random Forest</h3>
-                    <p>Aggregates multiple decision trees to analyze soil nutrients and crop suitability.</p>
+                    <h3 data-i18n="algo_rf">Random Forest</h3>
+                    <p data-i18n="algo_rf_desc">Aggregates multiple decision trees to analyze soil nutrients and crop suitability.</p>
                 </div>
                 <div class="glass-card algo-card">
                     <div class="algo-icon">⚖️</div>
-                    <h3>Naive Bayes</h3>
-                    <p>Uses probabilistic classification to generate fast crop predictions.</p>
+                    <h3 data-i18n="algo_nb">Naive Bayes</h3>
+                    <p data-i18n="algo_nb_desc">Uses probabilistic classification to generate fast crop predictions.</p>
                 </div>
                 <div class="glass-card algo-card">
                     <div class="algo-icon">⚡</div>
-                    <h3>XGBoost</h3>
-                    <p>An optimized gradient boosting model that improves crop prediction accuracy.</p>
+                    <h3 data-i18n="algo_xgb">XGBoost</h3>
+                    <p data-i18n="algo_xgb_desc">An optimized gradient boosting model that improves crop prediction accuracy.</p>
                 </div>
                 <div class="glass-card algo-card">
                     <div class="algo-icon">🧭</div>
-                    <h3>Support Vector Machine</h3>
-                    <p>Classifies crops using high-dimensional data patterns.</p>
+                    <h3 data-i18n="algo_svm">Support Vector Machine</h3>
+                    <p data-i18n="algo_svm_desc">Classifies crops using high-dimensional data patterns.</p>
                 </div>
             </div>
         </div>
@@ -153,19 +164,19 @@
         <div class="container">
             <div class="glass-card eco-card">
                 <div class="eco-content">
-                    <div class="eco-tag">Earth-First Commitment</div>
-                    <h2>Sustainable Farming, <br>Simplified.</h2>
+                    <div class="eco-tag" data-i18n="eco_tag">Earth-First Commitment</div>
+                    <h2><span data-i18n="eco_title_1">Sustainable Farming,</span> <br><span data-i18n="eco_title_2">Simplified.</span></h2>
                     <p>CropAI Connect isn't just about yield—it's about the land. By recommending crops that match your
                         soil's natural chemistry, we help reduce the need for excessive chemical fertilizers, ensuring
                         your farm remains productive for generations to come.</p>
                     <div class="eco-stats">
                         <div class="eco-stat">
                             <span class="val">30%</span>
-                            <span class="label">Lower Fertilizer Use</span>
+                            <span class="label" data-i18n="eco_stat1_label">Lower Fertilizer Use</span>
                         </div>
                         <div class="eco-stat">
                             <span class="val">15%</span>
-                            <span class="label">Higher Yield</span>
+                            <span class="label" data-i18n="eco_stat2_label">Higher Yield</span>
                         </div>
                     </div>
                 </div>
@@ -180,62 +191,105 @@
         <div class="container">
             <div class="glass-card prediction-box">
                 <div class="prediction-header">
-                    <h2>Crop Predictor Pro</h2>
-                    <p>Input your recent soil test results below for a high-accuracy recommendation.</p>
+                    <h2 data-i18n="form_title">Crop Predictor Pro</h2>
+                    <p data-i18n="form_desc">Input your recent soil test results below for a high-accuracy recommendation.</p>
+                    
+                    <!-- Location Auto-fill Button -->
+                    <div class="location-box" style="margin-top: 1.5rem;">
+                        <button type="button" id="detectLocationBtn" class="ghost-btn" style="padding: 0.75rem 1.5rem; font-size: 0.9rem; border-color: var(--primary); color: var(--primary);">
+                            <i class="fas fa-location-arrow" style="margin-right: 8px;"></i>
+                            <span data-i18n="btn_detect_location">Detect My Location</span>
+                        </button>
+                        <p id="locationStatus" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; display: none;"></p>
+                    </div>
                 </div>
 
                 <form id="recommendForm" class="form-grid">
                     <div class="input-group">
-                        <label>Nitrogen (N) <span class="range-hint">0 - 140</span></label>
+                        <label><span data-i18n="label_n">Nitrogen (N)</span> <span class="range-hint">0 - 140</span></label>
                         <input type="number" id="n" placeholder="Value for N" min="0" max="140" step="any" required>
                     </div>
                     <div class="input-group">
-                        <label>Phosphorus (P) <span class="range-hint">5 - 145</span></label>
+                        <label><span data-i18n="label_p">Phosphorus (P)</span> <span class="range-hint">5 - 145</span></label>
                         <input type="number" id="p" placeholder="Value for P" min="5" max="145" step="any" required>
                     </div>
                     <div class="input-group">
-                        <label>Potassium (K) <span class="range-hint">5 - 205</span></label>
+                        <label><span data-i18n="label_k">Potassium (K)</span> <span class="range-hint">5 - 205</span></label>
                         <input type="number" id="k" placeholder="Value for K" min="5" max="205" step="any" required>
                     </div>
                     <div class="input-group">
-                        <label>Temperature (°C) <span class="range-hint">8 - 44</span></label>
+                        <label><span data-i18n="label_temp">Temperature (°C)</span> <span class="range-hint">8 - 44</span></label>
                         <input type="number" id="temp" placeholder="Value for Temp" min="8" max="44" step="any"
                             required>
                     </div>
                     <div class="input-group">
-                        <label>Humidity (%) <span class="range-hint">14 - 100</span></label>
+                        <label><span data-i18n="label_hum">Humidity (%)</span> <span class="range-hint">14 - 100</span></label>
                         <input type="number" id="hum" placeholder="Value for Hum" min="14" max="100" step="any"
                             required>
                     </div>
                     <div class="input-group">
-                        <label>Soil pH <span class="range-hint">3.5 - 10</span></label>
+                        <label><span data-i18n="label_ph">Soil pH</span> <span class="range-hint">3.5 - 10</span></label>
                         <input type="number" id="ph" placeholder="Value for pH" min="3.5" max="10" step="any" required>
                     </div>
                     <div class="input-group full-width">
-                        <label>Rainfall (mm) <span class="range-hint">20 - 300</span></label>
+                        <label><span data-i18n="label_rain">Rainfall (mm)</span> <span class="range-hint">20 - 300</span></label>
                         <input type="number" id="rain" placeholder="Value for Rain" min="20" max="300" step="any"
                             required>
                     </div>
                     <button type="submit" class="submit-btn full-width" id="predictBtn">
-                        <span class="btn-text">Execute Ensemble Prediction</span>
+                        <span class="btn-text" data-i18n="btn_predict">Execute Ensemble Prediction</span>
                         <div class="loader-inner"></div>
                     </button>
                 </form>
+                
+                <!-- Quick Presets Section -->
+                <div class="quick-presets-container">
+                    <h3 class="presets-title">
+                        <span class="lightning-icon">⚡</span>
+                        <span data-i18n="presets_title">Quick Presets:</span>
+                    </h3>
+                    <div class="preset-grid">
+                        <button type="button" class="preset-btn" data-crop="rice">
+                            <span class="crop-icon">🌾</span>
+                            <span class="crop-name" data-i18n="preset_rice">Rice</span>
+                        </button>
+                        <button type="button" class="preset-btn" data-crop="maize">
+                            <span class="crop-icon">🌽</span>
+                            <span class="crop-name" data-i18n="preset_maize">Maize</span>
+                        </button>
+                        <button type="button" class="preset-btn" data-crop="mango">
+                            <span class="crop-icon">🥭</span>
+                            <span class="crop-name" data-i18n="preset_mango">Mango</span>
+                        </button>
+                        <button type="button" class="preset-btn" data-crop="cotton">
+                            <span class="crop-icon">🌿</span>
+                            <span class="crop-name" data-i18n="preset_cotton">Cotton</span>
+                        </button>
+                        <button type="button" class="preset-btn" data-crop="coffee">
+                            <span class="crop-icon">☕</span>
+                            <span class="crop-name" data-i18n="preset_coffee">Coffee</span>
+                        </button>
+                        <button type="button" class="preset-btn" data-crop="banana">
+                            <span class="crop-icon">🍌</span>
+                            <span class="crop-name" data-i18n="preset_banana">Banana</span>
+                        </button>
+                    </div>
+                </div>
 
                 <div id="result">
                     <div class="result-divider"></div>
                     <div class="result-content">
-                        <div class="result-badge">Optimal Recommendation</div>
+                        <div class="result-badge" data-i18n="res_badge">Optimal Recommendation</div>
                         <h2 class="crop-title" id="cropResult">--</h2>
                         <div class="confidence-container">
                             <div class="confidence-info">
-                                <span>Model Confidence</span>
+                                <span data-i18n="res_conf">Model Confidence</span>
                                 <span id="confidenceText">0%</span>
                             </div>
                             <div class="confidence-bar">
                                 <div class="confidence-fill" id="confidenceFill"></div>
                             </div>
-                            <p id="algoUsed" class="algo-tag">Algorithm: Multi-Model Ensemble</p>
+                            <p id="algoUsed" class="algo-tag" data-i18n="res_algo">Algorithm: Multi-Model Ensemble</p>
                         </div>
                     </div>
                 </div>
@@ -248,29 +302,151 @@
             <div class="research-grid">
                 <div class="research-content glass-card">
                     <div class="research-paper-header">
-                        <span class="journal-tag">Research & Development</span>
-                        <h2>AI Research & Development for Smart Crop Recommendation</h2>
-                        <h3 class="methodology-subtitle">AI-Driven Crop Recommendation Methodology</h3>
-                        <p class="research-intro">CropAI Connect is an advanced AI-powered crop recommendation system developed to help farmers make data-driven decisions. By combining machine learning models with soil and climate analysis, the platform recommends the most suitable crops based on environmental conditions.</p>
+                        <span class="journal-tag" data-i18n="research_tag">Research & Development</span>
+                        <h2 data-i18n="research_title">AI Research & Development for Smart Crop Recommendation</h2>
+                        <h3 class="methodology-subtitle" data-i18n="research_subtitle">AI-Driven Crop Recommendation Methodology</h3>
+                        <p class="research-intro" data-i18n="research_intro">CropAI Connect is an advanced AI-powered crop recommendation system developed to help farmers make data-driven decisions. By combining machine learning models with soil and climate analysis, the platform recommends the most suitable crops based on environmental conditions.</p>
                     </div>
 
                     <div class="abstract">
-                        <h3>Our Mission</h3>
-                        <p>Agriculture plays a vital role in the global economy, but many farmers still rely on traditional knowledge instead of data-driven crop selection. This can lead to reduced productivity and long-term soil degradation.</p>
-                        <p>Our mission is to solve this problem using artificial intelligence in agriculture. CropAI Connect analyzes soil nutrients, rainfall, humidity, and temperature data to recommend the best crops for cultivation. The system currently supports recommendations for 22 different crop varieties, helping farmers improve productivity and sustainability.</p>
+                        <h3 data-i18n="mission_title">Our Mission</h3>
+                        <p data-i18n="mission_p1">Agriculture plays a vital role in the global economy, but many farmers still rely on traditional knowledge instead of data-driven crop selection. This can lead to reduced productivity and long-term soil degradation.</p>
+                        <p data-i18n="mission_p2">Our mission is to solve this problem using artificial intelligence in agriculture. CropAI Connect analyzes soil nutrients, rainfall, humidity, and temperature data to recommend the best crops for cultivation. The system currently supports recommendations for 22 different crop varieties, helping farmers improve productivity and sustainability.</p>
                     </div>
 
                     <div class="methodology-text">
-                        <h3>Our AI Approach</h3>
-                        <p>Instead of depending on a single algorithm, our platform uses an ensemble machine learning approach. Multiple AI models work together to analyze agricultural data and generate highly accurate crop predictions.</p>
-                        <p>By combining algorithms such as Random Forest, XGBoost, and other machine learning classifiers, the system compares predictions from different models to determine the most reliable recommendation. This ensemble AI architecture improves prediction performance and achieves an accuracy rate of up to 99.09% during testing.</p>
+                        <h3 data-i18n="approach_title">Our AI Approach</h3>
+                        <p data-i18n="approach_p1">Instead of depending on a single algorithm, our platform uses an ensemble machine learning approach. Multiple AI models work together to analyze agricultural data and generate highly accurate crop predictions.</p>
+                        <p data-i18n="approach_p2">By combining algorithms such as Random Forest, XGBoost, and other machine learning classifiers, the system compares predictions from different models to determine the most reliable recommendation. This ensemble AI architecture improves prediction performance and achieves an accuracy rate of up to 99.09% during testing.</p>
                         
-                        <h3>Key Features of the System</h3>
+                        <h3 data-i18n="features_title">Key Features of the System</h3>
                         <ul class="feature-list">
-                            <li><strong>Smart Cross-Validation:</strong> The system has been trained and tested using over 2,200 soil data samples, ensuring reliable crop prediction across different agricultural environments.</li>
-                            <li><strong>Farmer-Friendly Design:</strong> The platform is designed to work with standard soil test reports, making it easy for farmers to input data and receive recommendations.</li>
-                            <li><strong>Ensemble Machine Learning Intelligence:</strong> Multiple machine learning algorithms collaborate to deliver accurate AI-based crop recommendations, improving farming outcomes and resource utilization.</li>
+                            <li><strong data-i18n="feature_1_title">Smart Cross-Validation:</strong><span data-i18n="feature_1_desc"> The system has been trained and tested using over 2,200 soil data samples, ensuring reliable crop prediction across different agricultural environments.</span></li>
+                            <li><strong data-i18n="feature_2_title">Farmer-Friendly Design:</strong><span data-i18n="feature_2_desc"> The platform is designed to work with standard soil test reports, making it easy for farmers to input data and receive recommendations.</span></li>
+                            <li><strong data-i18n="feature_3_title">Ensemble Machine Learning Intelligence:</strong><span data-i18n="feature_3_desc"> Multiple machine learning algorithms collaborate to deliver accurate AI-based crop recommendations, improving farming outcomes and resource utilization.</span></li>
                         </ul>
+
+                        <!-- Supported Crops Section -->
+                        <div class="crops-section">
+                            <h3 class="crops-title" data-i18n="methodology_crops_title">Supported Crop Varieties</h3>
+                            <div class="crops-grid">
+                                <!-- Row 1 -->
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🌾</div>
+                                    <h4 class="crop-name" data-i18n="crop_rice">Rice</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🌽</div>
+                                    <h4 class="crop-name" data-i18n="crop_maize">Maize</h4>
+                                    <span class="crop-season" data-i18n="season_kharif_rabi">Kharif/Rabi</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_chickpea">Chickpea</h4>
+                                    <span class="crop-season" data-i18n="season_rabi">Rabi</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_kidneybeans">Kidneybeans</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_pigeonpeas">Pigeonpeas</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <!-- Row 2 -->
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_mothbeans">Mothbeans</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_mungbean">Mungbean</h4>
+                                    <span class="crop-season" data-i18n="season_zaid">Zaid</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_blackgram">Blackgram</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🫘</div>
+                                    <h4 class="crop-name" data-i18n="crop_lentil">Lentil</h4>
+                                    <span class="crop-season" data-i18n="season_rabi">Rabi</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍎</div>
+                                    <h4 class="crop-name" data-i18n="crop_pomegranate">Pomegranate</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                                <!-- Row 3 -->
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍌</div>
+                                    <h4 class="crop-name" data-i18n="crop_banana">Banana</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🥭</div>
+                                    <h4 class="crop-name" data-i18n="crop_mango">Mango</h4>
+                                    <span class="crop-season" data-i18n="season_summer">Summer</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍇</div>
+                                    <h4 class="crop-name" data-i18n="crop_grapes">Grapes</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍉</div>
+                                    <h4 class="crop-name" data-i18n="crop_watermelon">Watermelon</h4>
+                                    <span class="crop-season" data-i18n="season_summer">Summer</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍈</div>
+                                    <h4 class="crop-name" data-i18n="crop_muskmelon">Muskmelon</h4>
+                                    <span class="crop-season" data-i18n="season_summer">Summer</span>
+                                </div>
+                                <!-- Row 4 -->
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍎</div>
+                                    <h4 class="crop-name" data-i18n="crop_apple">Apple</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍊</div>
+                                    <h4 class="crop-name" data-i18n="crop_orange">Orange</h4>
+                                    <span class="crop-season" data-i18n="season_winter">Winter</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🍈</div>
+                                    <h4 class="crop-name" data-i18n="crop_papaya">Papaya</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🥥</div>
+                                    <h4 class="crop-name" data-i18n="crop_coconut">Coconut</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🌿</div>
+                                    <h4 class="crop-name" data-i18n="crop_cotton">Cotton</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <!-- Row 5 -->
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">🌱</div>
+                                    <h4 class="crop-name" data-i18n="crop_jute">Jute</h4>
+                                    <span class="crop-season" data-i18n="season_kharif">Kharif</span>
+                                </div>
+                                <div class="methodology-crop-card">
+                                    <div class="crop-icon">☕</div>
+                                    <h4 class="crop-name" data-i18n="crop_coffee">Coffee</h4>
+                                    <span class="crop-season" data-i18n="season_annual">Annual</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="research-visuals">
@@ -278,21 +454,21 @@
                         <div class="icon">📊</div>
                         <div>
                             <h4>2,200+</h4>
-                            <p>Data Instances</p>
+                            <p data-i18n="stat_1_p">Data Instances</p>
                         </div>
                     </div>
                     <div class="glass-card icon-stat">
                         <div class="icon">🌱</div>
                         <div>
                             <h4>22</h4>
-                            <p>Crop Varieties</p>
+                            <p data-i18n="stat_2_p">Crop Varieties</p>
                         </div>
                     </div>
                     <div class="glass-card icon-stat">
                         <div class="icon">🛠</div>
                         <div>
                             <h4>6+</h4>
-                            <p>ML Algorithms</p>
+                            <p data-i18n="stat_3_p">ML Algorithms</p>
                         </div>
                     </div>
                 </div>
@@ -303,19 +479,19 @@
     <section id="trust" class="trust-section">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Voice of the Field</h2>
-                <p class="section-subtitle">Real success stories from farmers who traded intuition for intelligence.</p>
+                <h2 class="section-title" data-i18n="trust_title">Voice of the Field</h2>
+                <p class="section-subtitle" data-i18n="trust_subtitle">Real success stories from farmers who traded intuition for intelligence.</p>
             </div>
             <div class="algo-grid">
                 <div class="glass-card testimonial-card">
                     <div class="farmer-info">
                         <div class="farmer-avatar">🚜</div>
                         <div>
-                            <h4>Arjun Patel</h4>
-                            <p>Regional Lead, Punjab</p>
+                            <h4 data-i18n="t1_name">Arjun Patel</h4>
+                            <p data-i18n="t1_role">Regional Lead, Punjab</p>
                         </div>
                     </div>
-                    <p class="testimonial-text">"I was skeptical about AI in farming, but the recommendation for Maize
+                    <p class="testimonial-text" data-i18n="t1_text">"I was skeptical about AI in farming, but the recommendation for Maize
                         on my 5-acre plot led to a 15% better yield than last year. The confidence score is surprisingly
                         accurate."</p>
                 </div>
@@ -323,11 +499,11 @@
                     <div class="farmer-info">
                         <div class="farmer-avatar">🌱</div>
                         <div>
-                            <h4>Sarah Mwangi</h4>
-                            <p>Organic Specialist</p>
+                            <h4 data-i18n="t2_name">Sarah Mwangi</h4>
+                            <p data-i18n="t2_role">Organic Specialist</p>
                         </div>
                     </div>
-                    <p class="testimonial-text">"The pH analysis helped me realize why my coffee plants weren't
+                    <p class="testimonial-text" data-i18n="t2_text">"The pH analysis helped me realize why my coffee plants weren't
                         thriving. Switching to pigeon peas for one season restored the nitrogen levels just as the
                         system predicted."</p>
                 </div>
@@ -335,11 +511,11 @@
                     <div class="farmer-info">
                         <div class="farmer-avatar">🌾</div>
                         <div>
-                            <h4>Chen Wei</h4>
-                            <p>Small-Scale Farmer</p>
+                            <h4 data-i18n="t3_name">Chen Wei</h4>
+                            <p data-i18n="t3_role">Small-Scale Farmer</p>
                         </div>
                     </div>
-                    <p class="testimonial-text">"Simple for someone like me who doesn't know much about computers. I
+                    <p class="testimonial-text" data-i18n="t3_text">"Simple for someone like me who doesn't know much about computers. I
                         entered my soil report, and it told me exactly what to plant. Very reliable results."</p>
                 </div>
             </div>
@@ -353,20 +529,49 @@
                     <div class="logo-dot"></div>
                     CropAI<span>Connect</span>
                 </div>
-                <p>&copy; 2026 CropAI Agricultural Solutions. An Academic-Industry Joint Initiative.</p>
+                <p data-i18n="footer_copy">&copy; 2026 CropAI Agricultural Solutions. An Academic-Industry Joint Initiative.</p>
                 <div class="footer-links">
-                    <a href="#">Github</a>
-                    <a href="#">Documentation</a>
-                    <a href="#">API</a>
+                    <a href="#" data-i18n="footer_github">Github</a>
+                    <a href="#" data-i18n="footer_doc">Documentation</a>
+                    <a href="#" data-i18n="footer_api">API</a>
                 </div>
             </div>
         </div>
     </footer>
+    
+    <!-- Chatbot Widget -->
+    <div id="chatbot-container" class="chatbot-container">
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="logo-dot small"></div>
+                    <span>CropAI Assistant</span>
+                </div>
+                <button id="close-chat" class="close-btn">&times;</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message assistant">
+                    Hello! I'm your CropAI Assistant. How can I help you with fertilizers or soil today?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+                <button id="send-btn" class="send-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+                </button>
+            </div>
+        </div>
+        <button id="chat-toggle" class="chat-toggle primary-glow">
+            <span class="chat-icon">💬</span>
+        </button>
+    </div>
 
     <!-- Scripts -->
     <script src="scripts/ml-model.js"></script>
     <script src="scripts/ml-algorithms.js"></script>
+    <script src="scripts/i18n.js"></script>
     <script src="scripts/script.js"></script>
+    <script src="scripts/chatbot.js"></script>
     <script>
         // Update UI based on auth state
         document.addEventListener('DOMContentLoaded', function() {

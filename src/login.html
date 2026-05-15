@@ -15,6 +15,11 @@
     <!-- Styles -->
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/auth.css">
+    <style>
+        .lang-switcher { display: flex; gap: 0.5rem; justify-content: flex-end; padding: 1rem; position: absolute; top: 0; right: 0; z-index: 100;}
+        .lang-btn { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .lang-btn.active { background: #10b981; border-color: #10b981; color: #000; font-weight: bold; }
+    </style>
 </head>
 
 <body class="auth-page">
@@ -26,6 +31,13 @@
         <div class="particle p3"></div>
     </div>
 
+    <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">HI</button>
+        <button class="lang-btn" data-lang="pa">PA</button>
+        <button class="lang-btn" data-lang="te">TE</button>
+    </div>
+
     <div class="auth-container">
         <!-- Sidebar with Image Slider -->
         <div class="auth-sidebar">
@@ -33,15 +45,15 @@
                 <div class="slide active">
                     <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1000&auto=format&fit=crop" alt="Lush Agricultural Field">
                     <div class="slide-content">
-                        <h2>Precision Field Analysis</h2>
-                        <p>Our AI analyzes soil data directly from the field for instant results.</p>
+                        <h2 data-i18n="slider1_title">Precision Field Analysis</h2>
+                        <p data-i18n="slider1_desc">Our AI analyzes soil data directly from the field for instant results.</p>
                     </div>
                 </div>
                 <div class="slide">
                     <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1000&auto=format&fit=crop" alt="Smart Farming Infographic">
                     <div class="slide-content">
-                        <h2>Smart Farming Technology</h2>
-                        <p>Integrating IoT and AI to optimize every aspect of your agricultural yield.</p>
+                        <h2 data-i18n="slider2_title">Smart Farming Technology</h2>
+                        <p data-i18n="slider2_desc">Integrating IoT and AI to optimize every aspect of your agricultural yield.</p>
                     </div>
                 </div>
                 <!-- Removed 3rd slide as per user request to keep only these -->
@@ -60,18 +72,18 @@
                         <div class="logo-dot"></div>
                         CropAI<span>Connect</span>
                     </a>
-                    <h1>Welcome Back</h1>
-                    <p>Access your personalized farming intelligence</p>
+                    <h1 data-i18n="login_welcome">Welcome Back</h1>
+                    <p data-i18n="login_desc">Access your personalized farming intelligence</p>
                 </div>
 
                 <!-- Alert box for errors/success messages -->
                 <div class="auth-alert" id="authAlert" role="alert" aria-live="polite"></div>
 
-                <div class="divider">sign in</div>
+                <div class="divider" data-i18n="login_divider">sign in</div>
 
                 <form class="auth-form" id="loginForm" novalidate>
                     <div class="input-group">
-                        <label for="loginEmail">Email Address</label>
+                        <label for="loginEmail" data-i18n="label_email">Email Address</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-envelope"></i>
                             <input
@@ -87,7 +99,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="loginPassword">Password</label>
+                        <label for="loginPassword" data-i18n="label_password">Password</label>
                         <div class="input-icon-wrapper">
                             <i class="fas fa-lock"></i>
                             <input
@@ -108,25 +120,26 @@
                     <div class="remember-forgot">
                         <label class="remember-me">
                             <input type="checkbox" id="rememberMe">
-                            <span>Keep me logged in</span>
+                            <span data-i18n="keep_logged">Keep me logged in</span>
                         </label>
-                        <a href="#" class="forgot-link">Forgot password?</a>
+                        <a href="#" class="forgot-link" data-i18n="forgot_pwd">Forgot password?</a>
                     </div>
 
                     <button type="submit" class="submit-btn full-width primary-glow" id="loginBtn">
                         <i class="fas fa-sign-in-alt btn-icon"></i>
-                        <span class="btn-text">Sign In to Dashboard</span>
+                        <span class="btn-text" data-i18n="btn_login">Sign In to Dashboard</span>
                         <div class="loader-inner"></div>
                     </button>
                 </form>
 
                 <div class="auth-footer">
-                    <p>Don't have an account? <a href="register.html">Create an account</a></p>
+                    <p><span data-i18n="no_account">Don't have an account?</span> <a href="register.html" data-i18n="create_account">Create an account</a></p>
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="scripts/i18n.js"></script>
     <script>
         // ─── Configuration ────────────────────────────────────────────────
         const API_BASE = 'http://localhost:5000/api';

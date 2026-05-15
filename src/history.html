@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop History Dashboard | CropAI Connect</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --dark-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        body { background-color: var(--dark-bg); color: #fff; margin: 0; padding-top: 80px; }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .header-section h1 { font-family: 'Outfit', sans-serif; margin: 0; color: var(--primary); }
+        
+        .clear-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        .clear-btn:hover { background: #ef4444; color: #fff; }
+
+        .chart-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            height: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th { color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; }
+        
+        tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+        
+        .crop-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .no-data { text-align: center; padding: 3rem; color: #94a3b8; }
+        @media (max-width: 768px) {
+            .charts-grid { grid-template-columns: 1fr !important; }
+        }
+        
+        /* Language Switcher in Nav */
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+            align-items: center;
+        }
+        .lang-btn {
+            background: none; border: 1px solid var(--border-color);
+            color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px;
+            cursor: pointer; font-size: 0.8rem;
+        }
+        .lang-btn.active { background: var(--primary); border-color: var(--primary); color: #000; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                CropAI<span>Connect</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="history.html" data-i18n="nav_history" style="color: var(--primary);">View History</a>
+                <div class="lang-switcher" id="langSwitcher">
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="hi">HI</button>
+                    <button class="lang-btn" data-lang="pa">PA</button>
+                    <button class="lang-btn" data-lang="te">TE</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="header-section">
+            <h1 data-i18n="history_title">Your Recommendation History</h1>
+            <button class="clear-btn" id="clearHistoryBtn" data-i18n="clear_history">Clear History</button>
+        </div>
+
+        <div class="charts-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+            <div class="chart-container">
+                <canvas id="cropChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="nutrientChart"></canvas>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th data-i18n="col_date">Date</th>
+                        <th data-i18n="col_crop">Recommended Crop</th>
+                        <th>N</th>
+                        <th>P</th>
+                        <th>K</th>
+                        <th data-i18n="col_temp">Temp (°C)</th>
+                        <th data-i18n="col_hum">Humidity (%)</th>
+                        <th>pH</th>
+                        <th data-i18n="col_rain">Rainfall (mm)</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <!-- Data injected here -->
+                </tbody>
+            </table>
+            <div id="noDataMessage" class="no-data" style="display: none;" data-i18n="no_history">
+                No recommendations found. Run a soil analysis first!
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/i18n.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('cropai_token') || sessionStorage.getItem('cropai_token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const fetchHistory = async () => {
+                try {
+                    const res = await fetch('/api/history', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const json = await res.json();
+                    if (json.success) {
+                        renderDashboard(json.data);
+                    }
+                } catch (err) {
+                    console.error('Failed to fetch history', err);
+                }
+            };
+
+            const renderDashboard = (data) => {
+                const tbody = document.getElementById('historyBody');
+                const noData = document.getElementById('noDataMessage');
+                const table = document.getElementById('historyTable');
+
+                if (data.length === 0) {
+                    table.style.display = 'none';
+                    noData.style.display = 'block';
+                    renderChart([], []);
+                    return;
+                }
+
+                table.style.display = 'table';
+                noData.style.display = 'none';
+                tbody.innerHTML = '';
+
+                // Count crops for chart
+                const cropCounts = {};
+
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+                    const date = new Date(item.createdAt).toLocaleDateString();
+                    
+                    const cropName = item.recommendedCrop.charAt(0).toUpperCase() + item.recommendedCrop.slice(1);
+                    cropCounts[cropName] = (cropCounts[cropName] || 0) + 1;
+
+                    tr.innerHTML = `
+                        <td>${date}</td>
+                        <td><span class="crop-badge">${cropName}</span></td>
+                        <td>${item.nitrogen}</td>
+                        <td>${item.phosphorus}</td>
+                        <td>${item.potassium}</td>
+                        <td>${item.temperature}</td>
+                        <td>${item.humidity}</td>
+                        <td>${item.ph}</td>
+                        <td>${item.rainfall}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                renderChart(cropCounts, data);
+            };
+
+            let currentChart = null;
+            let currentNutrientChart = null;
+            
+            const renderChart = (cropCounts, rawData) => {
+                const ctx = document.getElementById('cropChart').getContext('2d');
+                if (currentChart) currentChart.destroy();
+
+                const labels = Object.keys(cropCounts);
+                const values = Object.values(cropCounts);
+
+                currentChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Times Recommended',
+                            data: values,
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                            borderColor: '#10b981',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Most Recommended Crops', color: '#fff', font: { family: 'Outfit', size: 16 } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1, color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                        }
+                    }
+                });
+
+                // Nutrient Line Chart
+                const ctxNutrient = document.getElementById('nutrientChart').getContext('2d');
+                if (currentNutrientChart) currentNutrientChart.destroy();
+
+                const sortedData = [...rawData].reverse(); // Oldest to newest
+                const dateLabels = sortedData.map(item => new Date(item.createdAt).toLocaleDateString());
+                const nData = sortedData.map(item => item.nitrogen);
+                const pData = sortedData.map(item => item.phosphorus);
+                const kData = sortedData.map(item => item.potassium);
+
+                currentNutrientChart = new Chart(ctxNutrient, {
+                    type: 'line',
+                    data: {
+                        labels: dateLabels,
+                        datasets: [
+                            { label: 'Nitrogen (N)', data: nData, borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', tension: 0.3, fill: true },
+                            { label: 'Phosphorus (P)', data: pData, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', tension: 0.3, fill: true },
+                            { label: 'Potassium (K)', data: kData, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)', tension: 0.3, fill: true }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: '#fff' } },
+                            title: { display: true, text: 'Soil Nutrient Trends (N-P-K)', color: '#fff', font: { family: 'Outfit', size: 16 } }
+                        },
+                        scales: {
+                            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                        }
+                    }
+                });
+            };
+
+            document.getElementById('clearHistoryBtn').addEventListener('click', async () => {
+                if (!confirm('Are you sure you want to clear your history?')) return;
+                
+                try {
+                    const res = await fetch('/api/history', {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const json = await res.json();
+                    if (json.success) {
+                        fetchHistory();
+                    }
+                } catch (err) {
+                    console.error('Failed to clear history', err);
+                }
+            });
+
+            fetchHistory();
+        });
+    </script>
+</body>
+</html>

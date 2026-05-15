@@ -33,6 +33,10 @@ const UserSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    languagePreference: {
+      type: String,
+      default: 'en',
+    },
     lastLogin: {
       type: Date,
       default: null,
